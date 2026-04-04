@@ -64,13 +64,16 @@ public class DataLoader {
             log.info("Number of total chunks to process: " + allChunks.size());
 
             //TEST DE SÉCURITÉ : On ne traite que 20 chunks pour valider l'API
-            List<Document> testChunks = allChunks.subList(0, Math.min(20, allChunks.size()));
+            //List<Document> testChunks = allChunks.subList(0, Math.min(20, allChunks.size()));
 
             log.info("Sending all chunks to Mistral API... Please wait.");
-            simpleVectorStore.add(testChunks);
-
-            simpleVectorStore.save(fileStore);
-            log.info("Vector Store saved successfully!");
+            try {
+                simpleVectorStore.add(allChunks);
+                simpleVectorStore.save(fileStore);
+                log.info("Vector Store saved successfully!");
+            } catch (Exception e) {
+                log.error("Erreur lors de l'indexation : " + e.getMessage());
+            }
         }
         return simpleVectorStore;
     }
